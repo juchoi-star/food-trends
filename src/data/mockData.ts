@@ -192,14 +192,21 @@ export const MOCK_INGREDIENTS: Ingredient[] = [
   },
 ];
 
+function matchesKeyword<T extends { keywords: string[] }>(items: T[], keyword: string): T[] {
+  if (!keyword.trim()) return [];
+  return items.filter((item) =>
+    item.keywords.some((k) => k.includes(keyword) || keyword.includes(k))
+  );
+}
+
 export function getRelatedArticles(keyword: string): Article[] {
-  return MOCK_ARTICLES.filter((a) => a.keywords.some((k) => k.includes(keyword) || keyword.includes(k)));
+  return matchesKeyword(MOCK_ARTICLES, keyword);
 }
 
 export function getRelatedRestaurants(keyword: string): Restaurant[] {
-  return MOCK_RESTAURANTS.filter((r) => r.keywords.some((k) => k.includes(keyword) || keyword.includes(k)));
+  return matchesKeyword(MOCK_RESTAURANTS, keyword);
 }
 
 export function getRelatedIngredients(keyword: string): Ingredient[] {
-  return MOCK_INGREDIENTS.filter((i) => i.keywords.some((k) => k.includes(keyword) || keyword.includes(k)));
+  return matchesKeyword(MOCK_INGREDIENTS, keyword);
 }

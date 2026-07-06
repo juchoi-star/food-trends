@@ -15,17 +15,18 @@ export async function GET(req: NextRequest) {
     //   - Naver Local API for restaurant data
     //   - Public APIs for ingredient prices
 
-    const updatedAt = new Date().toISOString();
+    // TODO(issue #1): Connect real data sources
+    //   - Naver DataLab API → keyword search volumes
+    //   - Naver Local API → restaurant data
+    //   - Public KAMIS API → ingredient prices
+    // TODO(issue #2): Write results to Firebase
+    //   const { db } = await import("@/lib/firebase-admin");
+    //   await db.collection("snapshots").doc(today).set({ keywords, updatedAt });
 
-    // TODO: Replace with actual Firebase write
-    // const { db } = await import("@/lib/firebase-admin");
-    // await db.collection("snapshots").doc(today).set({ keywords, updatedAt });
-
-    return NextResponse.json({
-      success: true,
-      message: "Trend data updated successfully",
-      updatedAt,
-    });
+    return NextResponse.json(
+      { success: false, message: "Data source integration not yet implemented" },
+      { status: 501 }
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     return NextResponse.json({ success: false, error: message }, { status: 500 });
